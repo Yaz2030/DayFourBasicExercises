@@ -37,30 +37,32 @@ public class Exercises {
         /*3.Write a program to find the factorial value of any number entered through the keyboard. */
 
         Scanner input = new Scanner(System.in);
+
+        System.out.print("Please enter a number to calculate the factorial: ");
+        int number = input.nextInt();
         int factorial = 1;
+        while(number < 0){
+            System.out.println("enter a number greater than or equal 0: ");
+            number = input.nextInt();
+        }
+        System.out.print("!" + number + " = "); // example !2 =
 
-            System.out.println("Please enter a number to calculate the factorial: ");
-            int number = input.nextInt();//2
+        for (int i = number; i != 0; i--) { //i=2
+            factorial *= i; // 1 x 2 = 2 ......
 
-            System.out.print("!" + number + " = "); // example !2 =
-
-            for (int i = number; i != 0; i--) { //i=2
-                factorial *= i; // 1 x 2 = 2 ......
-
-                    System.out.print(i);
-                if (i == 1) {
-                    break;
-                }
-                System.out.print(" x ");
+            System.out.print(i);
+            if (i == 1) {
+                break;
             }
-            if (number == 0) {
-                System.out.println(factorial);
-            }else if (number == 1) {
-                System.out.println("");
-            }else{
-                System.out.println(" = " + factorial);
-            }
-
+            System.out.print(" x ");
+        }
+        if (number == 0) {
+            System.out.println(factorial);
+        }else if (number == 1) {
+            System.out.println("");
+        }else{
+            System.out.println(" = " + factorial);
+        }
 
         /*4.Two numbers are entered through the keyboard.
          Write a program to find the value of one number raised to the power of another.
